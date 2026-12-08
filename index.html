@@ -90,6 +90,18 @@
   </div>
 </div>
 
+  <!-- ============ SCREEN 3: REVEAL (ลุ้น 3-2-1) ============ -->
+  <div id="reveal" class="reveal">
+    <div class="reveal-stage">
+      <span class="reveal-ring"></span>
+      <span class="reveal-ring r2"></span>
+      <div class="reveal-num" id="revealNum">3</div>
+    </div>
+    <p class="reveal-text" id="revealText">เตรียมใจนะ...</p>
+  </div>
+  <div id="flash" class="flash"></div>
+  <canvas id="confetti" class="confetti"></canvas>
+
   <!-- ============ MAIN SITE ============ -->
   <div id="mainSite">
     <div id="track">
@@ -111,11 +123,11 @@
           <p class="eyebrow">Memory 01</p>
           <h2>ความรู้สึกของพี่ที่มีให้อ้วน</h2>
           <div class="collage">
-            <div class="ph lightbox-trigger"><img src="" alt="รูปที่ 1"><span class="slot-text">📷</span></div>
-            <div class="ph lightbox-trigger"><img src="" alt="รูปที่ 2"><span class="slot-text">＋</span></div>
-            <div class="ph lightbox-trigger"><img src="" alt="รูปที่ 3"><span class="slot-text">＋</span></div>
+            <div class="ph lightbox-trigger"><img src="S__34439215.jpg" alt="รูปที่ 1"><span class="slot-text">📷</span></div>
+            <div class="ph lightbox-trigger"><img src="S__35536920.jpg" alt="รูปที่ 2"><span class="slot-text">＋</span></div>
+            <div class="ph lightbox-trigger"><img src="S__35536947.jpg" alt="รูปที่ 3"><span class="slot-text">＋</span></div>
           </div>
-          <p class="body">จำได้ไม่ลืมเลยว่าตอนนั้นใจเต้นแรงแค่ไหนตอนพิมพ์ข้อความแรกไปหาเธอ ลบไปแก้มาอยู่นานกว่าจะกล้ากดส่ง ไม่คิดเลยว่าข้อความสั้นๆ วันนั้นจะกลายมาเป็นเรื่องราวที่ยาวมาถึงวันนี้</p>
+          <p class="body">อ้วนพี่อะ รักอ้วนมากมากเลยนะ อยากมีอ้วนไปนานนานเท่าที่จะนานได้ ความรู้สึกที่พี่มีให้อ้วนก็เอาจริงเรื่องอนาคตของพี่มันมีอ้วนอยู่ด้วยเต็มไปหมดเลยนะ อยากบอกว่ามีความสุขมากเลยนะที่มีฟิมอยู่ด้วย ได้ไปเที่ยวด้วยกันได้ไปหากันชวนกันไปหาไรกินจนคิดว่าตัวเองอ้วนขึ้น54654643545 มันสนุกเนอะถึงจะเศร้าตอนต้องกลับแต่ก็ยังอยากไปหาอ้วนบ่อยๆอยู่ด้วยกันนานๆ และพี่อยากบอกอ้วนว่าบางอย่างที่พี่ทำไม่ดีไปไม่พอใจอ้วน ทำให้อ้วนคิดว่าพี่ไม่รักอ้วน พี่ขอโทษอ้วนนะพี่รักอ้วนที่สุดแล้วว อยู่กับพี่ไปนานนานนะะตัวเล็กของพี่</p>
         </div>
       </section>
 
@@ -273,14 +285,13 @@ function switchToWishSong(){
     }
 
     /* ---------- password ---------- */
+    let revealing = false;
     function checkPassword(){
+      if(revealing) return;
       const val = document.getElementById('passInput').value.replace(/[^0-9]/g,'');
       const card = document.querySelector('.pass-card');
       if(val === '100125'){
-        document.getElementById('passModal').classList.remove('show');
-        document.getElementById('giftScreen').classList.add('hide');
-        document.getElementById('mainSite').classList.add('show');
-        goTo(0);
+        startReveal();
       } else {
         document.getElementById('passError').textContent = 'จำวันครบรอบไม่ได้หรอ 😾';
         card.classList.add('shake');
@@ -292,6 +303,125 @@ function switchToWishSong(){
         if(e.key === 'Enter') checkPassword();
       });
     });
+
+    /* ---------- ลุ้นก่อนเข้าเว็บ: ปลดล็อก → 3-2-1 → แฟลช + confetti ---------- */
+    const REVEAL_STEPS = [
+      { n: '3', t: 'พร้อมยังงง' },
+      { n: '2', t: 'ตื่นเต้นมั้ยย' },
+      { n: '1', t: 'ลุยยยย' }
+    ];
+
+    function startReveal(){
+      revealing = true;
+      const input = document.getElementById('passInput');
+      input.blur();
+      input.disabled = true;
+      document.getElementById('passError').textContent = '';
+      document.querySelector('.pass-card').classList.add('unlocking');
+      document.querySelector('.pass-icon').textContent = '🔓';
+      if(navigator.vibrate) navigator.vibrate(60);
+
+      // ให้เห็นกุญแจปลดล็อกแป๊บนึง แล้วเข้า 3-2-1
+      setTimeout(() => {
+        document.getElementById('passModal').classList.remove('show');
+        document.getElementById('reveal').classList.add('show');
+        runCountdown();
+      }, 1000);
+    }
+
+    function runCountdown(){
+      const num = document.getElementById('revealNum');
+      const text = document.getElementById('revealText');
+      const stage = document.querySelector('.reveal-stage');
+      let i = 0;
+      const tick = () => {
+        if(i >= REVEAL_STEPS.length){ finishReveal(); return; }
+        num.textContent = REVEAL_STEPS[i].n;
+        text.textContent = REVEAL_STEPS[i].t;
+        // รีสตาร์ทแอนิเมชันทุกครั้งที่เปลี่ยนเลข
+        stage.classList.remove('beat'); void stage.offsetWidth; stage.classList.add('beat');
+        text.classList.remove('swap'); void text.offsetWidth; text.classList.add('swap');
+        if(navigator.vibrate) navigator.vibrate(i === REVEAL_STEPS.length - 1 ? [40, 60, 40] : 40);
+        i++;
+        setTimeout(tick, 1000);
+      };
+      tick();
+    }
+
+    function finishReveal(){
+      const flash = document.getElementById('flash');
+      flash.classList.add('go');
+      // สลับหน้าตอนแฟลชสว่างสุด
+      setTimeout(() => {
+        document.getElementById('reveal').classList.remove('show');
+        document.getElementById('giftScreen').classList.add('hide');
+        document.getElementById('mainSite').classList.add('show');
+        goTo(0);
+        launchConfetti();
+      }, 220);
+      setTimeout(() => flash.classList.remove('go'), 1000);
+    }
+
+    /* ---------- confetti ---------- */
+    function launchConfetti(){
+      const cv = document.getElementById('confetti');
+      const ctx = cv.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = window.innerWidth, H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const colors = ['#3b63f0', '#7aa2ff', '#ffffff', '#b7d3ff', '#ffd6e7', '#ffe08a', '#c9b8ff'];
+      const parts = [];
+      const make = (x, y, angle, speed) => ({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        w: 6 + Math.random() * 7,
+        h: 4 + Math.random() * 6,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - .5) * .35,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 0,
+        max: 140 + Math.random() * 80,
+        round: Math.random() < .3
+      });
+
+      // ระเบิดจากกลางจอ
+      for(let i = 0; i < 90; i++){
+        parts.push(make(W / 2, H * .45, Math.random() * Math.PI * 2, 4 + Math.random() * 11));
+      }
+      // ยิงจากมุมล่างสองข้าง
+      for(let i = 0; i < 45; i++){
+        parts.push(make(0, H, -Math.PI / 2 + Math.random() * .8, 9 + Math.random() * 10));
+        parts.push(make(W, H, -Math.PI / 2 - Math.random() * .8, 9 + Math.random() * 10));
+      }
+
+      function frame(){
+        ctx.clearRect(0, 0, W, H);
+        let alive = 0;
+        for(const p of parts){
+          p.life++;
+          if(p.life > p.max) continue;
+          alive++;
+          p.vx *= .985;
+          p.vy = p.vy * .985 + .28;
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, (p.max - p.life) / 40);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if(p.round){ ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
+          else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if(alive > 0) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, W, H);
+      }
+      requestAnimationFrame(frame);
+    }
 
     /* ---------- slide navigation ---------- */
     const total = document.querySelectorAll('#track .slide').length;

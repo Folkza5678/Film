@@ -313,6 +313,88 @@ p.body {
 .slide { cursor: pointer; }
 .inner { cursor: auto; }
 
+/* =========================================================
+   REVEAL: ปลดล็อก → 3-2-1 → แฟลช + confetti
+   ========================================================= */
+
+/* ตอนกรอกรหัสถูก: การ์ดเรืองแสง กุญแจเด้ง */
+.pass-card.unlocking { animation: cardUnlock 1s ease both; }
+@keyframes cardUnlock {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(59,99,240,.14), 0 30px 70px rgba(59,99,240,.35); }
+  100% { transform: scale(1.02); box-shadow: 0 0 0 14px rgba(59,99,240,0), 0 30px 70px rgba(59,99,240,.3); }
+}
+.pass-card.unlocking .pass-icon-wrapper { animation: keyPop .7s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes keyPop {
+  0%   { transform: scale(1) rotate(0); }
+  40%  { transform: scale(1.35) rotate(-14deg); }
+  70%  { transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1.15) rotate(0); }
+}
+#passInput:disabled { opacity: .6; }
+
+/* หน้า 3-2-1 */
+.reveal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,255,255,.95) 0, rgba(255,255,255,.55) 40%, transparent 75%),
+    rgba(214,229,255,.78);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+.reveal.show { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.reveal-stage { position: relative; width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; }
+.reveal-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--accent); opacity: 0;
+}
+.reveal-ring.r2 { border-color: var(--accent-soft); }
+.reveal-stage.beat .reveal-ring { animation: ringOut .95s ease-out both; }
+.reveal-stage.beat .reveal-ring.r2 { animation-delay: .18s; }
+@keyframes ringOut {
+  0%   { transform: scale(.45); opacity: .85; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.reveal-num {
+  position: relative; font-family: 'Prompt', sans-serif; font-weight: 700; line-height: 1;
+  font-size: clamp(110px, 32vw, 160px);
+  background: linear-gradient(160deg, #2f55e0, #86a8ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 10px 24px rgba(59,99,240,.35));
+}
+.reveal-stage.beat .reveal-num { animation: numPop .95s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes numPop {
+  0%   { transform: scale(.3); opacity: 0; }
+  30%  { transform: scale(1.18); opacity: 1; }
+  55%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(.92); opacity: .85; }
+}
+
+.reveal-text {
+  margin: 0; min-height: 28px; text-align: center;
+  font-family: 'Prompt', sans-serif; font-size: 18px; font-weight: 500; color: var(--ink);
+}
+.reveal-text.swap { animation: rise .5s ease both; }
+
+/* แฟลชขาวตอนเปิดเผย */
+.flash {
+  position: fixed; inset: 0; z-index: 1100; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0, #eaf2ff 60%, #cfe0ff 100%);
+}
+.flash.go { animation: flashGo .95s ease-out both; }
+@keyframes flashGo {
+  0%   { opacity: 0; }
+  22%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* canvas confetti อยู่บนสุด ไม่บังการคลิก */
+.confetti { position: fixed; inset: 0; z-index: 1200; pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
