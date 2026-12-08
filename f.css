@@ -395,6 +395,34 @@ p.body {
 /* canvas confetti อยู่บนสุด ไม่บังการคลิก */
 .confetti { position: fixed; inset: 0; z-index: 1200; pointer-events: none; }
 
+/* =========================================================
+   READABILITY: ให้ข้อความอ่านง่ายขึ้น
+   ========================================================= */
+.inner { background: rgba(255,255,255,.74); }
+
+.inner p.body {
+  color: #2b3c58;            /* เข้มขึ้น */
+  font-weight: 400;          /* หนาขึ้นจาก 300 */
+  font-size: 15.5px;
+  line-height: 1.95;
+  text-align: left;          /* ข้อความยาวอ่านง่ายกว่าชิดซ้าย */
+  margin: 0 0 12px;
+  letter-spacing: .1px;
+}
+.inner p.body:last-child { margin-bottom: 0; }
+
+/* ข้อความสั้นให้อยู่กึ่งกลางเหมือนเดิม */
+.yt-wrap + p.body,
+#togetherText { text-align: center; }
+#togetherText { color: var(--accent); font-weight: 500; }
+
+/* ซ่อนแถบเลื่อนที่โผล่ข้างจอ (ยังเลื่อนได้ปกติ) */
+.slide { scrollbar-width: none; }
+.slide::-webkit-scrollbar { display: none; }
+
+/* กล่องคำอวยพร */
+.wish-box p.body { text-align: left; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
